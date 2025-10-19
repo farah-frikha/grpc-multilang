@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package helloworld;
+
+// Service HelloWorld avec support multilingue
+service Greeter {
+  // RPC simple
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+  
+  // RPC avec streaming serveur
+  rpc SayHelloStream (HelloRequest) returns (stream HelloReply) {}
+  
+  // RPC avec streaming bidirectionnel
+  rpc SayHelloChat (stream HelloRequest) returns (stream HelloReply) {}
+}
+
+// Message de requête
+message HelloRequest {
+  string name = 1;
+  string language = 2;  // "fr", "en", ou "ar"
+  string message = 3;   // Message optionnel
+}
+
+// Message de réponse
+message HelloReply {
+  string message = 1;
+  string language = 2;
+  int32 timestamp = 3;
+}
