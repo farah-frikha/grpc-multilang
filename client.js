@@ -26,7 +26,7 @@ let userName = '';
 
 function showMenu() {
   console.log('\n' + '='.repeat(50));
-  console.log('🌍 CLIENT gRPC MULTILINGUE');
+  console.log(' CLIENT gRPC MULTILINGUE');
   console.log('='.repeat(50));
   console.log('1. SayHello - Message simple');
   console.log('2. SayHelloStream - Streaming serveur');
@@ -38,7 +38,7 @@ function showMenu() {
 }
 
 function showLanguageMenu() {
-  console.log('\n📚 Choisissez votre langue:');
+  console.log('\n Choisissez votre langue:');
   console.log('1. Français (fr)');
   console.log('2. English (en)');
   console.log('3. العربية (ar)');
@@ -47,14 +47,14 @@ function showLanguageMenu() {
 function sayHello(name, language) {
   return new Promise((resolve, reject) => {
     const request = { name, language };
-    console.log(`\n📤 Envoi de la requête...`);
+    console.log(`\n Envoi de la requête...`);
     
     client.SayHello(request, (error, response) => {
       if (error) {
-        console.error('❌ Erreur:', error.message);
+        console.error(' Erreur:', error.message);
         reject(error);
       } else {
-        console.log('\n✅ Réponse reçue:');
+        console.log('\n Réponse reçue:');
         console.log(`   Message: ${response.message}`);
         console.log(`   Langue: ${response.language}`);
         console.log(`   Timestamp: ${new Date(response.timestamp * 1000).toLocaleString()}`);
@@ -67,25 +67,25 @@ function sayHello(name, language) {
 function sayHelloStream(name, language) {
   return new Promise((resolve, reject) => {
     const request = { name, language };
-    console.log(`\n📡 Connexion au streaming...`);
+    console.log(`\n Connexion au streaming...`);
     
     const stream = client.SayHelloStream(request);
     let messageCount = 0;
     
     stream.on('data', (response) => {
       messageCount++;
-      console.log(`\n📨 Message ${messageCount}:`);
+      console.log(`\n Message ${messageCount}:`);
       console.log(`   ${response.message}`);
       console.log(`   [${new Date(response.timestamp * 1000).toLocaleTimeString()}]`);
     });
     
     stream.on('end', () => {
-      console.log(`\n✅ Streaming terminé (${messageCount} messages reçus)`);
+      console.log(`\n Streaming terminé (${messageCount} messages reçus)`);
       resolve();
     });
     
     stream.on('error', (error) => {
-      console.error('❌ Erreur de streaming:', error.message);
+      console.error(' Erreur de streaming:', error.message);
       reject(error);
     });
   });
@@ -93,31 +93,31 @@ function sayHelloStream(name, language) {
 
 function sayHelloChat(name, language) {
   return new Promise((resolve, reject) => {
-    console.log(`\n💬 Session de chat démarrée`);
+    console.log(`\nSession de chat démarrée`);
     console.log('   Tapez vos messages (tapez "exit" pour quitter)\n');
     
     const stream = client.SayHelloChat();
     
     stream.on('data', (response) => {
-      console.log(`\n🤖 Serveur: ${response.message}`);
+      console.log(`\n Serveur: ${response.message}`);
       console.log(`   [${new Date(response.timestamp * 1000).toLocaleTimeString()}]`);
-      process.stdout.write('\n💬 Vous: ');
+      process.stdout.write('\n Vous: ');
     });
     
     stream.on('end', () => {
-      console.log('\n✅ Chat terminé');
+      console.log('\n Chat terminé');
       resolve();
     });
     
     stream.on('error', (error) => {
-      console.error('❌ Erreur:', error.message);
+      console.error(' Erreur:', error.message);
       reject(error);
     });
     
     const chatInterface = readline.createInterface({
       input: process.stdin,
       output: process.stdout,
-      prompt: '💬 Vous: '
+      prompt: ' Vous: '
     });
     
     chatInterface.prompt();
@@ -136,7 +136,7 @@ function sayHelloChat(name, language) {
 
 function askName() {
   return new Promise((resolve) => {
-    rl.question('👤 Entrez votre nom: ', (name) => {
+    rl.question(' Entrez votre nom: ', (name) => {
       resolve(name || 'Utilisateur');
     });
   });
@@ -148,7 +148,7 @@ function selectLanguage() {
     rl.question('\nVotre choix (1-3): ', (choice) => {
       const languages = { '1': 'fr', '2': 'en', '3': 'ar' };
       const lang = languages[choice] || 'fr';
-      console.log(`✅ Langue sélectionnée: ${lang}`);
+      console.log(` Langue sélectionnée: ${lang}`);
       resolve(lang);
     });
   });
@@ -156,11 +156,11 @@ function selectLanguage() {
 
 function changeServer() {
   return new Promise((resolve) => {
-    console.log(`\n🔧 Serveur actuel: ${SERVER_HOST}`);
+    console.log(`\n Serveur actuel: ${SERVER_HOST}`);
     rl.question('Nouveau serveur (IP:PORT): ', (server) => {
       if (server) {
-        console.log(`✅ Nouveau serveur: ${server}`);
-        console.log('⚠️  Redémarrez le client pour appliquer le changement');
+        console.log(` Nouveau serveur: ${server}`);
+        console.log('  Redémarrez le client pour appliquer le changement');
       }
       resolve();
     });
@@ -168,7 +168,7 @@ function changeServer() {
 }
 
 async function main() {
-  console.log(`\n🔗 Connexion au serveur: ${SERVER_HOST}`);
+  console.log(`\n Connexion au serveur: ${SERVER_HOST}`);
   
   userName = await askName();
   currentLanguage = await selectLanguage();
@@ -205,15 +205,15 @@ async function main() {
           break;
         
         case '0':
-          console.log('\n👋 Au revoir!');
+          console.log('\n Au revoir!');
           running = false;
           break;
         
         default:
-          console.log('❌ Choix invalide');
+          console.log(' Choix invalide');
       }
     } catch (error) {
-      console.error('❌ Une erreur est survenue:', error.message);
+      console.error(' Une erreur est survenue:', error.message);
     }
     
     if (running) {

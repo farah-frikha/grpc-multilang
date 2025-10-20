@@ -54,14 +54,14 @@ def serve(port=50051, max_workers=10):
     helloworld_pb2_grpc.add_GreeterServicer_to_server(GreeterServicer(), server)
     server.add_insecure_port(f'[::]:{port}')
     server.start()
-    print(f"🚀 Serveur gRPC démarré sur le port {port}")
-    print(f"📡 Écoute sur toutes les interfaces (0.0.0.0:{port})")
-    print(f"🌍 Langues supportées: Français (fr), Anglais (en), Arabe (ar)")
+    print(f" Serveur gRPC démarré sur le port {port}")
+    print(f" Écoute sur toutes les interfaces (0.0.0.0:{port})")
+    print(f" Langues supportées: Français (fr), Anglais (en), Arabe (ar)")
     print(f"\nAppuyez sur Ctrl+C pour arrêter\n")
     try:
         server.wait_for_termination()
     except KeyboardInterrupt:
-        print("\n⏹️  Arrêt du serveur...")
+        print("\n Arrêt du serveur...")
         server.stop(0)
 
 if __name__ == '__main__':
